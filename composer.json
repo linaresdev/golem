@@ -1,0 +1,36 @@
+{    
+    "name": "linaresdev/golem",
+    "description": "Aplicativo de soporte para paquetes y contenidos.",
+    "keywords": ["application", "component", "module", "package","cms"],
+    "license": "MIT",
+    "type": "package",
+    "authors": [
+        {
+            "name": "Ing. Ramón A Linares Febles",
+            "email": "rlinareslf@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Golem\\": "App/System/",
+            "Golem\\Http\\": "App/Http/"          
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Golem\\Core\\Providers\\CoreServiceProvider"
+            ],
+            "aliases": {
+                "Golem": "Golem\\Core\\Facade\\Golem"
+            }
+        }
+    },
+    "minimum-stability": "dev"
+}

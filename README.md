@@ -1,2 +1,2 @@
 # GOLEM
-<p>Aplicativo de desarollo personal y corporativo</p>
+<p>Aplicativo de soporte para paquetes y contenidos</p>
