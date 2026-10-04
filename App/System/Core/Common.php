@@ -45,24 +45,27 @@ Core::path([
 
 ## Start Core Applications
 //$dr = new \Golem\Driver();
-Core::run(\Golem\Driver::class);
+//Core::run(\Golem\Driver::class);
 
 if( env("APP_GOLEM_STATE", false) ) 
 {
     $this->makeContainers();
 
-    $drivers = new \Golem\Core\Support\Driver(Core::driverlinks());
-    $this->app["drivers"] = $drivers;
+    $this->mount(\Golem\Driver::class);
+    
+    //$drivers = new \Golem\Core\Support\Driver(Core::driverlinks());
+    //$this->app["drivers"] = $drivers;
     
     ## LOAD LIBRARIES
-    foreach( $drivers->libraries as $library ) {
-        Core::run($library);
-    }
+    // foreach( $drivers->libraries as $library ) {
+    //     Core::run($library);
+    // }
 
-    ## LOAD PACKAGES
-    foreach( $drivers->packages as $package ) {
-        Core::run($package);
+    // ## LOAD PACKAGES
+    foreach( $this->packages as $package ) {
+        Core::run($package["driver"]);
     }
 }else {
+    
     //Core::run(\Golem\Install\Driver::class);
 }

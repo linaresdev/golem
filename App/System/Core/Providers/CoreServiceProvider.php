@@ -72,4 +72,54 @@ class CoreServiceProvider extends ServiceProvider {
             }
         }
     }
+
+    public function rulsDriver() {
+        return [
+            "name"      => null,
+            "slug"      => null,
+            "authors"   => [],
+            "driver"    => "driver",
+            "token"     => null,
+            "state"     => false,
+        ];
+    }
+
+    public function mount($driver) 
+    {       
+
+        if( is_string($driver) ) {
+            if( class_exists($driver) ) {
+                $driver = new $driver;
+            }
+        }
+
+        if( is_object($driver) ) {
+            $data = [];
+            $lista = array_merge($driver->info(), $driver->app());
+            
+            if( isset($this->{$lista["type"]}) && $lista["state"] )
+            {
+                foreach( $this->rulsDriver() as $key => $format )
+                {
+                    if( array_key_exists($key, $lista) ) {
+                        if( $format == null ) {
+                            $data[$key] = $lista[$key];
+                        }
+                        if( is_array($format) ) {
+                            $data[$key] = $lista[$key];
+                        }
+                        if( $format == "driver" ) {
+                            $data[$key] = $driver;
+                        }
+                        if( is_bool($format) ) {
+                            $data[$key] = $lista[$key];
+                        }
+                    }
+                }
+                if( (count($data)) == 6 ) {
+                    $this->{$lista["type"]}[] = $data;
+                }
+            }
+        }
+    }
 }

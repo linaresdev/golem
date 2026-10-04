@@ -10,11 +10,13 @@ class Routor {
     ];
 
     public function __construct() {
-        $rdb = app('db')->table("routors");
-        $slug = request()->path();
-
-        if( ($route = $rdb->where("slug", $slug)->first()) ?? false ) {
-            Route::get($route->slug, $route->controller);
+        if( \Schema::hasTable("routors") ) {
+            $rdb = app('db')->table("routors");
+            $slug = request()->path();
+    
+            if( ($route = $rdb->where("slug", $slug)->first()) ?? false ) {
+                Route::get($route->slug, $route->controller);
+            }
         }
     }
 

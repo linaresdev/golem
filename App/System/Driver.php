@@ -7,8 +7,10 @@ class Driver {
 
         return [
             'name' => 'Golem',
-            'author' => 'Ramon A Linares Febles',
-            'email' => 'rlinareslf@gmail.com',
+            'authors' => [                
+                "name" => "Ramon A Linares Febles",
+                "email" => "rlinareslf@gmail.com"                
+            ],
             'license' => 'Mit',
             'support' => 'https://github.com/linaresdev/golem',
             'version' => 'V-0.0',
@@ -19,11 +21,11 @@ class Driver {
     public function app() {
 
         return [
-            'type'      => 'golem',
+            'type'      => 'packages',
             'slug'      => 'golem',
             'driver'    => \Golem\Driver::class,
             'token'     => NULL,
-            'activated' => 1
+            'state'     => true
         ];
     }
 
